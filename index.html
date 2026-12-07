@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17131b">
+<title>BÌNH K-BOOTH STUDIO</title>
+<style>
+:root{--bg:#100e13;--panel:#1c1921;--panel2:#26212b;--line:#39313e;--pink:#ff78ad;--cream:#f6e9df;--muted:#b8aeba;--good:#78d6a4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#382334 0,#100e13 48%);color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:18px 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1180px;margin:auto}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ff9bc2,#f3d5bd);display:grid;place-items:center;color:#281722;font-weight:900;font-size:19px;box-shadow:0 5px 25px #ff78ad33}.brand b{letter-spacing:.08em;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:3px}
+.status{font-size:11px;color:var(--good);border:1px solid #78d6a455;border-radius:30px;padding:7px 10px}
+main{max-width:1180px;margin:auto;padding:8px 14px 40px}.intro{text-align:center;padding:18px 0 22px}.eyebrow{color:var(--pink);font-size:10px;letter-spacing:.28em;font-weight:800}.intro h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(27px,5vw,44px);margin:9px 0 6px}.intro p{color:var(--muted);font-size:13px;margin:0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.8fr);gap:14px;align-items:start}
+.panel{background:#1c1921ed;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 18px 50px #0003}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panel-head h2{font-size:13px;letter-spacing:.08em;margin:0}.sub{color:var(--muted);font-size:11px}
+.stage{background:#09080b;border-radius:15px;overflow:hidden;position:relative;aspect-ratio:4/3;display:grid;place-items:center;border:1px solid #403541}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}.placeholder{text-align:center;padding:20px;color:#bdb2bf}.placeholder .camicon{font-size:42px;margin-bottom:8px}.placeholder b{display:block;color:#fff;font-size:14px}.placeholder span{font-size:11px}
+#countOverlay{position:absolute;inset:0;display:none;place-items:center;background:#0003;font-size:clamp(70px,15vw,120px);font-weight:900;text-shadow:0 5px 25px #000}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn{border:1px solid var(--line);background:var(--panel2);color:#fff;padding:11px 13px;border-radius:12px;font-weight:700;font-size:12px;cursor:pointer;min-height:42px}.btn:disabled{opacity:.4;cursor:not-allowed}.primary{background:linear-gradient(135deg,#ff8fba,#f2cdb9);border:0;color:#291824}.ghost{background:transparent}.danger{color:#ff9eb8}
+.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:11px;color:var(--muted)}select,input[type=number],input[type=text]{width:100%;background:#100e13;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;min-height:40px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.shot{aspect-ratio:3/4;background:#100e13;border:1px dashed #514653;border-radius:10px;overflow:hidden;position:relative;display:grid;place-items:center;color:#817783;font-size:11px}.shot img{width:100%;height:100%;object-fit:cover}.shot button{position:absolute;bottom:5px;left:5px;right:5px;background:#17131ddd;border:1px solid #ffffff33;color:#fff;border-radius:7px;padding:5px;font-size:10px}
+.side{display:flex;flex-direction:column;gap:14px}.preview-wrap{background:#0b090d;border-radius:14px;padding:12px;display:flex;justify-content:center;min-height:210px}.strip{width:min(100%,190px);background:#f5eee9;color:#27202a;padding:9px;display:flex;flex-direction:column;gap:7px;align-self:flex-start;box-shadow:0 8px 30px #0007}.strip .frame{width:100%;aspect-ratio:3/2;background:#d9d0d2;overflow:hidden}.strip .frame img{width:100%;height:100%;object-fit:cover}.strip .caption{text-align:center;font:10px Georgia,serif;letter-spacing:.12em;padding:3px 0 2px}.filter-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.filter{border:1px solid var(--line);background:#100e13;color:#eee;border-radius:10px;padding:9px 4px;font-size:10px}.filter.active{border-color:var(--pink);color:var(--pink)}
+.note{font-size:10px;line-height:1.5;color:var(--muted);margin-top:10px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#f6e9df;color:#241923;padding:11px 16px;border-radius:30px;font-size:12px;font-weight:700;display:none;z-index:9;max-width:90%;text-align:center}
+@media(max-width:760px){header{padding:14px 13px}.workspace{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr}.intro{padding:12px 0 18px}.panel{padding:12px}.shots{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">K</div><div><b>BÌNH K-BOOTH STUDIO</b><small>PROFESSIONAL PHOTO EXPERIENCE</small></div></div>
+ <div class="status" id="status">● SẴN SÀNG</div>
+</header>
+<main>
+ <section class="intro"><div class="eyebrow">KOREAN PHOTO BOOTH EXPERIENCE</div><h1>Make your moment timeless.</h1><p>Chụp ảnh · Tạo photostrip · Lưu giữ khoảnh khắc</p></section>
+ <div class="workspace">
+  <section class="panel">
+   <div class="panel-head"><h2>01 / CAMERA STUDIO</h2><span class="sub" id="cameraState">Chưa kết nối</span></div>
+   <div class="stage">
+    <video id="video" autoplay playsinline muted></video>
+    <div class="placeholder" id="placeholder"><div class="camicon">📷</div><b>Camera Studio</b><span>Nhấn “Mở camera” để bắt đầu</span></div>
+    <div id="countOverlay">3</div>
+   </div>
+   <div class="controls">
+    <button class="btn primary" id="startCamera">Mở camera</button>
+    <button class="btn" id="switchCamera" disabled>Đổi camera</button>
+    <button class="btn" id="stopCamera" disabled>Tắt camera</button>
+   </div>
+   <div class="field"><label>Thiết bị camera</label><select id="cameraSelect"><option value="">Tự động chọn camera</option></select></div>
+   <div class="field"><label>Số ảnh trong một lượt</label><select id="shotCount"><option value="4">4 ảnh – Classic strip</option><option value="3">3 ảnh – Mini strip</option><option value="6">6 ảnh – Long strip</option></select></div>
+   <div class="field"><label>Thời gian đếm ngược giữa các ảnh</label><select id="delay"><option value="3">3 giây</option><option value="5" selected>5 giây</option><option value="8">8 giây</option></select></div>
+   <div class="controls"><button class="btn primary" id="shoot" disabled>● BẮT ĐẦU CHỤP</button><button class="btn" id="reset">Làm lại</button></div>
+   <div class="panel-head" style="margin-top:18px"><h2>ẢNH ĐÃ CHỤP</h2><span class="sub" id="shotProgress">0 / 4</span></div>
+   <div class="shots" id="shots"></div>
+   <div class="note">Ảnh được xử lý ngay trên thiết bị. Trình duyệt cần được cấp quyền camera và trang web phải chạy bằng HTTPS hoặc localhost.</div>
+  </section>
+  <aside class="side">
+   <section class="panel">
+    <div class="panel-head"><h2>02 / PHOTO PREVIEW</h2><span class="sub">LIVE COMPOSITION</span></div>
+    <div class="preview-wrap"><div class="strip" id="strip"><div class="caption">BÌNH K-BOOTH</div><div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="caption" id="dateCaption">PHOTO MOMENTS</div></div></div>
+    <div class="controls"><button class="btn primary" id="download" disabled>Tải ảnh PNG</button><button class="btn" id="downloadJpg" disabled>Tải JPG</button></div>
+   </section>
+   <section class="panel">
+    <div class="panel-head"><h2>03 / COLOR FILTERS</h2><span class="sub">PHOTO LOOK</span></div>
+    <div class="filter-row">
+     <button class="filter active" data-filter="none">Original</button><button class="filter" data-filter="grayscale(1)">B&W</button><button class="filter" data-filter="sepia(.65)">Sepia</button>
+     <button class="filter" data-filter="contrast(1.15) saturate(1.2)">Vivid</button><button class="filter" data-filter="brightness(1.1) contrast(.92) saturate(.8)">Soft</button><button class="filter" data-filter="sepia(.2) contrast(1.1) saturate(.75)">Film</button>
+    </div>
+    <div class="field"><label>Chữ chân ảnh</label><input id="captionInput" type="text" maxlength="32" value="BÌNH K-BOOTH • 2026"></div>
+    <div class="field"><label>Màu nền strip</label><select id="paperColor"><option value="#f5eee9">Cream</option><option value="#ffffff">White</option><option value="#17131b">Midnight</option><option value="#f4dce6">Rose</option><option value="#dce8df">Sage</option></select></div>
+   </section>
+   <section class="panel">
+    <div class="panel-head"><h2>04 / SESSION</h2><span class="sub">LOCAL ONLY</span></div>
+    <div class="sub">Phiên chụp hiện tại</div><p style="font-size:22px;margin:7px 0" id="sessionCount">0 ảnh</p>
+    <button class="btn ghost danger" id="clearAll">Xóa ảnh trong phiên</button>
+    <div class="note">Bản khởi đầu tập trung kiểm chứng camera, chụp nhiều khung, ghép strip và tải ảnh. Các module template nâng cao, sticker, GIF/video và PWA sẽ được bổ sung sau khi kiểm thử nền tảng.</div>
+   </section>
+  </aside>
+ </div>
+</main>
+<div class="toast" id="toast"></div>
+<canvas id="exportCanvas" hidden></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const video=$('video'), placeholder=$('placeholder'), overlay=$('countOverlay');
+let stream=null, facing='user', photos=[], activeFilter='none', devices=[];
+const filterButtons=[...document.querySelectorAll('.filter')];
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function setStatus(s){$('status').textContent='● '+s}
+function stopStream(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}video.srcObject=null}
+async function listCameras(){
+ try{devices=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');const sel=$('cameraSelect');const old=sel.value;sel.innerHTML='<option value="">Tự động chọn camera</option>';devices.forEach((d,i)=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||`Camera ${i+1}`;sel.appendChild(o)});if(old)sel.value=old}catch(e){}
+}
+async function openCamera(deviceId=''){
+ if(!navigator.mediaDevices?.getUserMedia){toast('Trình duyệt chưa hỗ trợ camera hoặc trang chưa chạy HTTPS.');return}
+ stopStream();
+ try{
+  const videoConstraint=deviceId?{deviceId:{exact:deviceId}}:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080}};
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraint});
+  video.srcObject=stream;await video.play();video.style.display='block';placeholder.style.display='none';
+  $('startCamera').disabled=true;$('stopCamera').disabled=false;$('switchCamera').disabled=false;$('shoot').disabled=false;
+  $('cameraState').textContent='Đã kết nối';setStatus('CAMERA ONLINE');await listCameras();
+  const track=stream.getVideoTracks()[0];if(track?.getSettings()?.deviceId)$('cameraSelect').value=track.getSettings().deviceId;
+  toast('Camera đã sẵn sàng. Hãy thử chụp một lượt.');
+ }catch(e){console.error(e);setStatus('CAMERA ERROR');toast(e.name==='NotAllowedError'?'Bạn chưa cấp quyền camera. Hãy chọn Cho phép.':'Không mở được camera: '+e.message)}
+}
+function stopCamera(){stopStream();video.style.display='none';placeholder.style.display='grid';$('startCamera').disabled=false;$('stopCamera').disabled=true;$('switchCamera').disabled=true;$('shoot').disabled=true;$('cameraState').textContent='Đã tắt';setStatus('SẴN SÀNG')}
+function captureFrame(){
+ const w=video.videoWidth||1280,h=video.videoHeight||720;if(!w||!h)throw new Error('Camera chưa phát hình.');
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+ x.save();x.translate(w,0);x.scale(-1,1);x.filter=activeFilter==='none'?'none':activeFilter;x.drawImage(video,0,0,w,h);x.restore();return c.toDataURL('image/jpeg',.94)
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function countdown(n){overlay.style.display='grid';for(let i=n;i>0;i--){overlay.textContent=i;await sleep(1000)}overlay.textContent='●';await sleep(250);overlay.style.display='none'}
+async function shootSession(){
+ if(!stream){toast('Hãy mở camera trước.');return}
+ const total=Number($('shotCount').value),delay=Number($('delay').value);
+ photos=[];renderShots();$('shoot').disabled=true;$('startCamera').disabled=true;setStatus('ĐANG CHỤP');
+ try{for(let i=0;i<total;i++){await countdown(delay);photos.push(captureFrame());renderShots();$('shotProgress').textContent=`${photos.length} / ${total}`;updateStrip();if(i<total-1)await sleep(350)}toast('Đã chụp xong! Bạn có thể chụp lại từng khung.')}
+ catch(e){toast(e.message||'Có lỗi khi chụp.')}
+ finally{$('shoot').disabled=false;$('startCamera').disabled=!!stream;setStatus('CAMERA ONLINE');updateDownloads()}
+}
+function renderShots(){
+ const root=$('shots');root.innerHTML='';const n=Number($('shotCount').value);
+ for(let i=0;i<n;i++){const box=document.createElement('div');box.className='shot';if(photos[i]){const im=document.createElement('img');im.src=photos[i];im.style.filter=activeFilter==='none'?'none':activeFilter;box.appendChild(im);const b=document.createElement('button');b.textContent='Chụp lại';b.onclick=()=>retake(i);box.appendChild(b)}else box.textContent=`Ảnh ${i+1}`;root.appendChild(box)}
+ $('shotProgress').textContent=`${photos.length} / ${n}`;$('sessionCount').textContent=`${photos.length} ảnh`;updateStrip();updateDownloads()
+}
+async function retake(index){if(!stream){toast('Camera đang tắt. Hãy mở camera để chụp lại.');return}await countdown(Number($('delay').value));photos[index]=captureFrame();renderShots();toast(`Đã chụp lại ảnh ${index+1}.`)}
+function updateStrip(){
+ const strip=$('strip');strip.style.background=$('paperColor').value;strip.style.color=$('paperColor').value==='#17131b'?'#fff':'#27202a';
+ strip.querySelectorAll('.frame').forEach((el,i)=>{el.innerHTML='';if(photos[i]){const im=document.createElement('img');im.src=photos[i];im.style.filter=activeFilter==='none'?'none':activeFilter;el.appendChild(im)}});
+ $('dateCaption').textContent=$('captionInput').value||'PHOTO MOMENTS';
+}
+function updateDownloads(){const ok=photos.length===Number($('shotCount').value)&&photos.length>0;$('download').disabled=!ok;$('downloadJpg').disabled=!ok}
+async function compose(type='image/png'){
+ if(!photos.length){toast('Chưa có ảnh để xuất.');return}
+ const count=Number($('shotCount').value),W=600,H= count===6?1800:count===4?1800:1350,pad=24,gap=14,header=70,footer=85;
+ const c=$('exportCanvas');c.width=W;c.height=header+count*(((H-pad*2-(count-1)*gap)/count))+footer;
+ const ctx=c.getContext('2d');const paper=$('paperColor').value;ctx.fillStyle=paper;ctx.fillRect(0,0,c.width,c.height);
+ const dark=paper==='#17131b';ctx.fillStyle=dark?'#fff':'#29232b';ctx.textAlign='center';ctx.font='bold 24px Georgia';ctx.fillText('BÌNH K-BOOTH',W/2,43);
+ const frameH=(c.height-header-footer-pad*2-(count-1)*gap)/count;
+ for(let i=0;i<count;i++){if(!photos[i])continue;const img=await loadImage(photos[i]);const y=header+pad+i*(frameH+gap);drawCover(ctx,img,pad,y,W-pad*2,frameH,activeFilter)}
+ ctx.fillStyle=dark?'#fff':'#29232b';ctx.font='18px Georgia';ctx.fillText($('captionInput').value||'PHOTO MOMENTS',W/2,c.height-28);
+ const blob=await new Promise(resolve=>c.toBlob(resolve,type,type==='image/jpeg'?.94:undefined));if(!blob){toast('Không thể tạo tệp ảnh.');return}
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`binh-k-booth-${Date.now()}.${type==='image/png'?'png':'jpg'}`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Đã tạo ảnh thành phẩm và tải xuống.')
+}
+function loadImage(src){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src})}
+function drawCover(ctx,img,x,y,w,h,filter){const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.save();ctx.filter=filter==='none'?'none':filter;ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);ctx.restore()}
+$('startCamera').onclick=()=>openCamera($('cameraSelect').value);
+$('stopCamera').onclick=stopCamera;
+$('switchCamera').onclick=()=>{facing=facing==='user'?'environment':'user';$('cameraSelect').value='';openCamera()};
+$('cameraSelect').onchange=e=>{if(e.target.value)openCamera(e.target.value)};
+$('shoot').onclick=shootSession;
+$('reset').onclick=()=>{photos=[];renderShots();toast('Đã làm mới lượt chụp.')};
+$('clearAll').onclick=()=>{photos=[];renderShots();toast('Đã xóa ảnh trong phiên.')};
+$('shotCount').onchange=()=>{photos=[];renderShots()};
+filterButtons.forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;filterButtons.forEach(x=>x.classList.toggle('active',x===b));renderShots()});
+$('captionInput').oninput=updateStrip;$('paperColor').onchange=updateStrip;
+$('download').onclick=()=>compose('image/png');$('downloadJpg').onclick=()=>compose('image/jpeg');
+renderShots();updateStrip();
+window.addEventListener('pagehide',stopStream);
+</script>
+</body>
+</html>
